@@ -12,9 +12,7 @@ The angular potential is given by:
 $$V(\theta) = V_0[1 + \cos(n\theta)]$$
 
 The Hamiltonian is represented in the angular coordinate using periodic finite-difference matrices. 
-The ground-state energy $E_g$ is obtained from the smallest eigenvalue of the Hamiltonian. The persistent current is calculated numerically from:
-$$I_g(\alpha) = -\frac{\partial E_g}{\partial \alpha}$$
-using MATLAB's `gradient` function.
+The ground-state energy $E_g$ is obtained from the smallest eigenvalue of the Hamiltonian. The persistent current is calculated numerically.
 
 ## Output Figures
 * **Figure 1 — Persistent current versus flux:** Plots $I_g(\alpha)$ for the six values of $V_0$. Each curve corresponds to a different potential strength.
