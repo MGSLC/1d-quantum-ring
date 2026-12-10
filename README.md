@@ -1,80 +1,44 @@
-# Persistent Current: Dependence on (V\_0) and (`\\alpha`{=tex})
+# Persistent Current: Dependence on $V_0$ and $\alpha$
 
 ## Overview
-
-This MATLAB script calculates the ground-state persistent current of a
-particle confined to a one-dimensional quantum ring subject to a
-periodic cosine potential. It examines the dependence of the persistent
-current on the dimensionless flux parameter (`\\alpha`{=tex}) for several
-values of the potential strength (V\_0).
+This MATLAB script calculates the ground-state persistent current of a particle confined to a one-dimensional quantum ring subject to a periodic cosine potential. It examines the dependence of the persistent current on the dimensionless flux parameter $\alpha$ for several values of the potential strength $V_0$.
 
 The script generates two figures:
+* Persistent current versus $\alpha$ for different values of $V_0$.
+* Maximum absolute persistent current versus $V_0$, with the maximum taken over the sampled $\alpha$-range.
 
-1. Persistent current versus (`\\alpha`{=tex}) for different values of
-(V\_0).
-2. Maximum absolute persistent current versus (V\_0), with the maximum
-taken over the sampled (`\\alpha`{=tex})-range.
+## Physical Model
+The angular potential is given by:
 
-## Physical model
+$$V(\theta) = V_0[1 + \cos(\theta)]$$
 
-The angular potential is
+The Hamiltonian is represented in the angular coordinate using periodic finite-difference matrices. The effective flux parameter is defined as:
 
-\[ V(`\\theta`{=tex})=V\_0\[1+`\\cos`{=tex}(`\\theta`{=tex})]. ]
+$$\alpha_{\mathrm{eff}} = -q_{\mathrm{sign}}\alpha$$
 
-The Hamiltonian is represented in the angular coordinate using periodic
-finite-difference matrices. 
+The code uses $\alpha_{\mathrm{eff}} = \alpha$.
 
-The effective flux parameter is defined as
+The ground-state energy $E_g$ is obtained from the smallest eigenvalue of the Hamiltonian. The persistent current is calculated numerically from:
 
-\[
-`\\alpha`{=tex}*{`\\mathrm{eff}`{=tex}}=-q*{`\\mathrm{sign}`{=tex}}`\\alpha`{=tex}.
-]
-
-The code uses
-(`\\alpha`{=tex}\_{`\\mathrm{eff}`{=tex}}=`\\alpha`{=tex}).
-
-The ground-state energy is obtained from the smallest eigenvalue of the
-Hamiltonian. The persistent current is calculated numerically from
-
-\[ I\_g(`\\alpha`{=tex})=-`\\frac{\\partial E\_g}{\\partial\\alpha}`{=tex}, ]
+$$I_g(\alpha) = -\frac{\partial E_g}{\partial \alpha}$$
 
 using MATLAB's `gradient` function.
 
-## Output figures
+## Output Figures
+* **Figure 1 — Persistent current versus flux:** Plots $I_g(\alpha)$ for the six values of $V_0$. Each curve corresponds to a different potential strength.
+* **Figure 2 — Maximum absolute persistent current versus potential strength:** Plots the maximum amplitude across the flux range:
 
-### Figure 1 --- Persistent current versus flux
+  $$|I_g|^{\max}(V_0) = \max_{\alpha \in} |I_g(\alpha)|$$
 
-Plots (I\_g(`\\alpha`{=tex})) for the six values of (V\_0). Each curve
-corresponds to a different potential strength.
+  The bars and overlaid markers represent the same calculated values.
 
-### Figure 2 --- Maximum absolute persistent current versus potential strength
-
-Plots
-
-\[
-|I\_g|^{`\\max`{=tex}}(V\_0)=`\\max`{=tex}\_{`\\alpha`{=tex}`\\in\[0,1]`{=tex}}|I\_g(`\\alpha`{=tex})|.
-]
-
-The bars and overlaid markers represent the same calculated values.
-
-## How to run
-
-1. Save the MATLAB script as `persistent\_current\_V0\_alpha.m`.
-2. Open MATLAB and set the current folder to the directory containing
-the script.
-3. Run:
-
-``` matlab
-persistent\_current\_V0\_alpha
-```
-
-The two figures will be generated automatically.
+## How to Run
+1. Save the MATLAB script as `persistent_current_V0_alpha.m`.
+2. Open MATLAB and set the current folder to the directory containing the script.
+3. Run the code in the MATLAB Command Window
+   
+4. The two figures will be generated automatically.
 
 ## Requirements
-
 * MATLAB
-* The `eigs` function, included with MATLAB's standard numerical
-linear algebra functionality
-
-
-
+* The `eigs` function (included with MATLAB's standard numerical linear algebra functionality)
